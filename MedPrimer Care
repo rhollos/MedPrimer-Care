@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medprimer Care Group | Rosana Hollos, APRN, AGNP-C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent-bg: #f0f5ff;
+      --logo-blend-bg: #f6f9fc;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, var(--logo-blend-bg) 0%, #f4f8fd 55%, var(--accent-bg) 100%);
+      padding: 24px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top-logo {
+      text-align: center;
+      margin: 0 auto 20px auto;
+      background: transparent;
+      padding: 6px 16px;
+    }
+
+    .hero-logo {
+      height: 150px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: inline-block;
+      margin: 0 auto;
+      padding: 0;
+      background: transparent;
+      mix-blend-mode: multiply;
+      filter: contrast(1.04) brightness(1.01);
+      -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 72%, rgba(0,0,0,0.45) 88%, transparent 100%);
+      mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 72%, rgba(0,0,0,0.45) 88%, transparent 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+    }
+
+    .hero-modes span {
+      background: var(--white);
+      border: 1px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .hero-image {
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 420px;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      background: transparent;
+      mix-blend-mode: multiply;
+      object-fit: contain;
+      animation: gentleFloat 5s ease-in-out infinite;
+      -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 72%, rgba(0, 0, 0, 0.45) 89%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 72%, rgba(0, 0, 0, 0.45) 89%, transparent 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-image img {
+        animation: none;
+      }
+    }
+
+    /* Section General */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      display: block;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .card .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card ul {
+      list-style: none;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .card ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      background-color: var(--bg-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .step {
+      background: var(--white);
+      padding: 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about-box {
+      background: var(--accent-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .provider-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 3px solid var(--white);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.12);
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .about-box h2 {
+      font-size: 2.1rem;
+    }
+
+    .credentials {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--bg-light);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info p {
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .contact-form {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .contact-grid,
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .about-box {
+        text-align: center;
+      }
+
+      .provider-photo {
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-logo {
+        height: 120px;
+      }
+
+      nav ul {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="btn btn-sm">Schedule Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top-logo">
+        <img src="logo2026.JPG" alt="MedPrimer Care Logo" class="hero-logo" />
+      </div>
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Telehealth • Phone • Mobile Visits</span>
+          <h1>Proactive, Coordinated Care</h1>
+
+          <p>
+            Personalized <strong>Advanced Primary Care Management (APCM)</strong> | <strong>Annual Wellness Visits </strong> <strong> | Chronic Care Management (CCM)</strong>  led directly by a Board-Certified Adult-Gerontology Primary Care Nurse Practitioner.
+          </p>
+          <a href="#contact" class="btn">Schedule Your Wellness Visit</a>
+          <div class="hero-modes">
+            <span>Video Telehealth</span>
+            <span>Phone Check-Ins</span>
+            <span>Mobile Visits</span>
+            <span>24/7 Urgent Access</span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="nurse-practitioner-patient-care-illustration.jpg" alt="Nurse Practitioner and patient care illustration" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Comprehensive Care Services</h2>
+        <p>Coordinated ongoing support designed to keep you healthy, informed, and out of the hospital.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- APCM & CCM -->
+        <div class="card">
+          <h3>APCM &amp; Chronic Care Management (CCM)</h3>
+          <p class="subtitle">Proactive, ongoing care coordination for patients managing chronic conditions and complex health needs.</p>
+          <ul>
+            <li><strong>Comprehensive Care Coordination:</strong> Seamless communication across your specialists, pharmacies, and care team.</li>
+            <li><strong>Care Plan &amp; Medication Management:</strong> Regular monthly phone check-ins and ongoing review of medications and health goals.</li>
+            <li><strong>24/7 Urgent Care Access:</strong> Round-the-clock phone or telehealth access when urgent health concerns arise.</li>
+          </ul>
+        </div>
+
+        <!-- Annual Wellness Visits -->
+        <div class="card">
+          <h3>Annual Wellness Visits</h3>
+          <p class="subtitle">A key preventive component of APCM available via telehealth, phone, or in-person.</p>
+          <ul>
+            <li><strong>Personalized Prevention Plan:</strong> Thorough review of your medical history, screenings, and individualized health action plan.</li>
+            <li><strong>Medication Review:</strong> Evaluating prescriptions and supplements for safety and effectiveness.</li>
+            <li><strong>Insurance Coverage:</strong> Typically covered annually by Medicare and most major insurance plans.</li>
+          </ul>
+        </div>
+
+        <!-- Labs -->
+        <div class="card">
+          <h3>Diagnostic Lab Orders &amp; Monitoring</h3>
+          <p class="subtitle">Convenient laboratory coordination to track key health markers and guide your care plan.</p>
+          <ul>
+            <li><strong>Targeted Lab Orders:</strong> Routine and condition-specific blood work ordered directly by your Nurse Practitioner.</li>
+            <li><strong>Results Review &amp; Follow-Up:</strong> Clear, timely explanations via phone or video visit with proactive care adjustments.</li>
+            <li><strong>Ongoing Tracking:</strong> Continuous monitoring to catch health changes early.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How Care Works</h2>
+        <p>Flexible care built around your comfort, schedule, and health goals.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Choose Your Visit Format</h3>
+          <p>Meet with your Nurse Practitioner from home via <strong>video telehealth</strong>, <strong>phone</strong>, or a scheduled <strong>mobile visit</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Complete Your Wellness Visit</h3>
+          <p>Establish your personalized prevention roadmap, review medications, and order any needed baseline labs.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Stay Supported Year-Round</h3>
+          <p>Enroll in APCM or CCM for regular check-ins, lab monitoring, care coordination, and 24/7 urgent phone/telehealth access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="about-box">
+        <img src="Linkedin.jpg" alt="Rosana Hollos, APRN, AGNP-C - Nurse Practitioner" class="provider-photo" />
+        <div class="about-content">
+          <h2>About Your Provider</h2>
+          <div class="credentials">Rosana Hollos, APRN, AGNP-C • Board-Certified Adult-Gerontology Primary Care Nurse Practitioner</div>
+          <p>
+            With over 10 years of healthcare experience spanning post-acute care, transition of care management, and chronic care auditing, Rosana Hollos founded <strong>Medprimer Care Group </strong> to bring attentive, well-coordinated healthcare directly to patients. Her focus is helping older adults and individuals managing chronic conditions stay independent, prevent avoidable hospitalizations, and navigate their care with confidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Schedule a Visit or Enroll</h2> <p>
+        <p>Connect directly with your Nurse Practitioner to schedule your Annual Wellness Visit or enroll in Advanced Primary Care Management (APCM) or Chronic Care Management (CCM).</p>
+
+        <p><strong>Phone:</strong> (561) 809-0089</p>
+        <p><strong>Email:</strong> info@medprimercare.com</p>
+        <p><strong>Service Area:</strong> Boca Raton &amp; South Florida (Telehealth, Phone &amp; Mobile Visits)</p>
+      </div>
+
+      <div class="contact-form">
+        <!-- Replace YOUR_EMAIL_HERE with your email for Formsubmit.co -->
+        <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" />
+          </div>
+          <div class="form-group">
+            <label for="service">Service of Interest</label>
+            <select id="service" name="service">
+              <option value="Annual Wellness Visit">Annual Wellness Visit (Telehealth / Phone / In-Person)</option>
+              <option value="APCM">Advanced Primary Care Management (APCM)</option>
+              <option value="CCM">Chronic Care Management (CCM)</option>
+              <option value="Lab Orders & Follow-Up">Lab Orders &amp; Monitoring</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="visit-type">Preferred Visit Format</label>
+            <select id="visit-type" name="visit_type">
+              <option value="Telehealth Video">Telehealth (Video)</option>
+              <option value="Phone">Phone</option>
+              <option value="Mobile / In-Person">Mobile / In-Person Visit</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Contact Us</label>
+            <textarea id="message" name="message" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">Request Appointment</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong> 2026 MedPrimer Care Group </strong> </p>
+    <p>For medical emergencies, please call 911 immediately.</p>
+  </footer>
+
+</body>
+</html>
